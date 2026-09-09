@@ -1,0 +1,28 @@
+{
+  "name": "fulala",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Fulala unified restaurant platform — multistore, real-time, offline-first. TS/Fastify API + Flutter admin/screens + Nuxt landing.",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "turbo run dev --filter=@fulala/api",
+    "build": "turbo run build",
+    "check": "turbo run check",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "db:generate": "turbo run db:generate --filter=@fulala/api",
+    "db:migrate": "turbo run db:migrate --filter=@fulala/api",
+    "db:push": "turbo run db:push --filter=@fulala/api",
+    "db:seed": "turbo run db:seed --filter=@fulala/api"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "oxlint": "^1.71.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.output/
+dist/
+build/
+.nuxt/
+.svelte-kit/
+.vercel/
+.turbo/
+
+# Flutter
+flutter/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+coverage/
+*.freezed.dart
+*.g.dart
+
+# Env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# DB
+*.sqlite
+*.sqlite3
+*.db
+data/*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.log
