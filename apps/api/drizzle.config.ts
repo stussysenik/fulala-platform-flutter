@@ -1,15 +1,20 @@
 import { defineConfig } from "drizzle-kit";
-import { loadEnv } from "./apps/api/src/config/env.js";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const env = loadEnv();
+// drizzle-kit loads this as CJS, so no import.meta / .js imports here.
+const here = dirname(fileURLToPath(import.meta.url));
+const defaultDb = `file:${resolve(here, "data/fulala.db")}`;
+const url = process.env.TURSO_DATABASE_URL || defaultDb;
+const token = process.env.TURSO_AUTH_TOKEN || undefined;
 
 export default defineConfig({
-  schema: "./apps/api/src/db/schema.ts",
-  out: "./apps/api/drizzle",
+  schema: "./src/db/schema.ts",
+  out: "./drizzle",
   dialect: "turso",
   dbCredentials: {
-    url: env.TURSO_DATABASE_URL,
-    authToken: env.TURSO_AUTH_TOKEN,
+    url,
+    authToken: token,
   },
   verbose: true,
   strict: true,
